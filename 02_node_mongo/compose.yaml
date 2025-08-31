@@ -1,0 +1,17 @@
+services:
+  mongodb:
+    image: mongo:latest
+    volumes:
+      - data:/data/db
+
+  node-server:
+    build: .
+    ports:
+      - '8080:8080'
+    env_file:
+      - env/node.env
+    depends_on:
+      - mongodb
+
+volumes:
+  data:

@@ -1,0 +1,23 @@
+services:
+  mongodb:
+    image: mongo
+    env_file:
+      - env/mongo.env
+    volumes:
+      - mongodb_data:/data/db
+
+  redisdb:
+    image: redis
+
+  node-server:
+    build: .
+    ports:
+      - '8000:8000'
+    env_file:
+      - env/node.env
+    depends_on:
+      - mongodb
+      - redisdb
+
+volumes:
+  mongodb_data:

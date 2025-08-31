@@ -1,0 +1,21 @@
+services:
+  postgresdb:
+    image: postgres
+    env_file:
+      - env/postgres.env
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d usersdb']
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 10s
+
+  node-server:
+    build: .
+    ports:
+      - '8000:8000'
+    env_file:
+      - env/node.env
+    depends_on:
+      postgresdb:
+        condition: service_healthy

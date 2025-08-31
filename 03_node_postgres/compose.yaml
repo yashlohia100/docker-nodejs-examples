@@ -1,0 +1,20 @@
+services:
+  postgresdb:
+    image: postgres
+    env_file:
+      - env/postgres.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  node-server:
+    build: .
+    ports:
+      - '8000:8000'
+    env_file:
+      - env/node.env
+    depends_on:
+      - postgresdb
+    restart: always # Restart NodeJS if it crashes because postgres was not ready
+
+volumes:
+  postgres_data:
